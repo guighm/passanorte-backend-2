@@ -53,6 +53,11 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    # Host Ollama (chatbot LLM, feature 016) is reachable from inside the
+    # container at host.docker.internal:11434 — on Linux this host-name
+    # mapping only exists with an explicit host-gateway address.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     # ENTRYPOINT (docker/entrypoint.sh) runs `alembic upgrade head` first, then
     # execs this command; --reload activates the watcher for development (FR-019).
     # The same API_PORT variable as the ports: mapping above — Compose
